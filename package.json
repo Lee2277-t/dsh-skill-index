@@ -30,7 +30,7 @@
     "search",
     "agent"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lee2277-t/dsh-skill-index.git"
