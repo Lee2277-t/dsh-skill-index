@@ -1,5 +1,37 @@
 # dsh-skill-index
 
+[![CI](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**English:** [full English README](README.en.md) · **中文:** 本页 · [Releases](https://github.com/Lee2277-t/dsh-skill-index/releases)
+
+## What it does
+
+Wire a local agent-skill library into DSH: keyword search with CJK-aware scoring, two-level loading (a digest or the full text), a one-line hint at the start of each turn, and a per-session ledger of what was read. The five tool schemas cost about 420 tokens per turn in total.
+
+## Install
+
+```bash
+dsh plugin add github:Lee2277-t/dsh-skill-index
+```
+
+Then run `setup.ps1` to see which skill directories are scanned and, when the library is empty, create a runnable sample.
+
+## 30-second example
+
+```text
+skill_search({ query: "小程序 隐私" })
+Matched 2 of 173 indexed skills for "小程序 隐私":
+- wechat-miniprogram-privacy-audit [02-微信小程序] 54 ·全文≈0.6k ·族:wechat(4) — …
+- wechat-miniprogram-asset-audit [02-微信小程序] 42 ·全文≈1.6k ·族:wechat(4) — …
+
+skill_read({ name: "wechat-miniprogram-privacy-audit" })
+# digest ≈300 tokens: when-not-to-use, description, section outline, attached files
+# mode: "full" loads the whole SKILL.md once you decide to follow it
+```
+
+---
+
 把本机技能库接成 DSH 工具：检索、按需读、记台账。
 
 **解决的问题**：技能多了以后只有两条路——要么把所有描述塞进系统提示（173 个技能的 description 合计约 2.6 万 tokens，每轮都付），要么全靠模型自己想起来去翻文件（经常想不起来）。这个插件给第三条：**按需检索 + 两级加载 + 每轮自动提示**。
