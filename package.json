@@ -45,5 +45,8 @@
     "@deepseek-ai/dsh-tools": {
       "optional": true
     }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-0"
   }
 }

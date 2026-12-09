@@ -73,3 +73,8 @@ skill_read({ name: "wechat-miniprogram-privacy-audit" })
 ## 许可
 
 MIT。
+
+
+## 相关项目
+
+- [skill-hub](https://github.com/Lee2277-t/skill-hub)：同一套思路的 PowerShell 版，负责把散落各处的技能收成一份索引并写进 AGENTS.md；本插件负责在会话内检索。
