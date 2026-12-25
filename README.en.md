@@ -1,16 +1,33 @@
-# dsh-skill-index
+# skill-index
 
-[![CI](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml)
+[![CI](https://github.com/Lee2277-t/skill-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/skill-index/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> Formerly `dsh-skill-index` (npm package name `dsh-skill-index` is preserved for compatibility; GitHub redirects the old URL automatically).
 
 English | [中文](README.md)
 
-Wire a local agent-skill library into DSH: keyword search, load a skill on demand, and keep a ledger of what was read. It replaces stuffing every skill description into the system prompt with on-demand retrieval, two-level loading and one automatic hint per turn.
+Wire a local `SKILL.md` agent-skill library into **any AI harness** (via universal stdio MCP server `bin/mcp-server.mjs` and standalone JS engine `lib/engine.js`) or DSH: keyword search with CJK-aware IDF scoring, two-level loading (~300-token digest or full text), and a usage ledger.
 
-## Install
+## Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / DSH)
+
+```json
+{
+  "mcpServers": {
+    "skill-index": {
+      "command": "node",
+      "args": ["/path/to/skill-index/bin/mcp-server.mjs", "--roots", "/path/to/skills"]
+    }
+  }
+}
+```
+
+Or pass directories via `SKILL_INDEX_ROOTS`. Supports stdio JSON-RPC 2.0 (NDJSON and `Content-Length` framing).
+
+## DSH Plugin Install
 
 ```bash
-dsh plugin add github:Lee2277-t/dsh-skill-index
+dsh plugin add github:Lee2277-t/skill-index
 ```
 
 Then run `setup.ps1`: it lists the directories the plugin scans, reports how many skills exist, and, when there are none, creates a runnable sample under `~/.skills`. Re-running it is safe and never overwrites existing content.

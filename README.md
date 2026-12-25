@@ -1,9 +1,26 @@
-# dsh-skill-index
+# skill-index
 
-[![CI](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/dsh-skill-index/actions/workflows/ci.yml)
+[![CI](https://github.com/Lee2277-t/skill-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Lee2277-t/skill-index/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**English:** [full English README](README.en.md) · **中文:** 本页 · [Releases](https://github.com/Lee2277-t/dsh-skill-index/releases)
+> 原名 `dsh-skill-index`（npm 包名 `dsh-skill-index` 保持兼容，旧 GitHub 地址自动 301 跳转）。现已抽离零依赖核心引擎 `lib/engine.js`，内置全宿主通用 stdio MCP 服务（`bin/mcp-server.mjs` + `server.json`）。
+
+**English:** [full English README](README.en.md) · **中文:** 本页 · [Releases](https://github.com/Lee2277-t/skill-index/releases)
+
+## 全宿主 MCP 接入（Antigravity / Claude Code / Codex / Cursor / OpenCode / DSH）
+
+```json
+{
+  "mcpServers": {
+    "skill-index": {
+      "command": "node",
+      "args": ["/path/to/skill-index/bin/mcp-server.mjs", "--roots", "/path/to/skills"]
+    }
+  }
+}
+```
+
+也支持环境变量 `SKILL_INDEX_ROOTS`（多个目录用 `;` / `,` 分隔）。兼容 NDJSON 与 `Content-Length` 双帧格式，暴露 `skill_search`、`skill_read`、`skill_catalog`、`skill_active`、`skill_drop`；DSH 用户仍可安装原插件并在首轮享受自动提示。
 
 ## 这是什么
 
@@ -24,7 +41,7 @@ Wire a local agent-skill library into DSH: keyword search with CJK-aware scoring
 安装：
 
 ```bash
-dsh plugin add github:Lee2277-t/dsh-skill-index
+dsh plugin add github:Lee2277-t/skill-index
 ```
 
 Then run `setup.ps1` to see which skill directories are scanned and, when the library is empty, create a runnable sample.

@@ -1,16 +1,22 @@
 {
   "name": "dsh-skill-index",
-  "version": "1.6.19",
-  "description": "Search a local agent-skill library with CJK-aware, IDF-weighted matching and a bilingual glossary; read a skill as a digest or in full; hint the likely skill at the start of each turn; keep a per-session ledger. Ships an evaluation harness.",
+  "version": "1.7.0",
+  "description": "Search a local agent-skill library with CJK-aware, IDF-weighted matching and a bilingual glossary; read a skill as a digest or in full; keep a session ledger (universal stdio MCP server + JS engine + DSH plugin).",
   "type": "module",
+  "bin": {
+    "skill-index-mcp": "./bin/mcp-server.mjs"
+  },
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./engine": "./lib/engine.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "bin",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -31,9 +37,12 @@
     "agent"
   ],
   "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lee2277-t/dsh-skill-index.git"
+    "url": "git+https://github.com/Lee2277-t/skill-index.git"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.18.1"

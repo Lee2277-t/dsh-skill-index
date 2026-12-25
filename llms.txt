@@ -1,0 +1,12 @@
+# skill-index
+
+> Zero-dependency local `SKILL.md` library searcher & two-level loader (formerly `dsh-skill-index`, npm name `dsh-skill-index` preserved). CJK-aware IDF scoring, bilingual glossary, ~300-token digests, full reads, session ledger, and usage weighting. Works across **all AI harnesses** via stdio MCP (`bin/mcp-server.mjs`) and as a DeepSeek Harness (DSH) plugin.
+
+## Entrypoints
+
+- **Universal MCP Server (Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH)**: `node bin/mcp-server.mjs --roots <dir1,dir2>` (or `SKILL_INDEX_ROOTS`).
+  - Supports stdio JSON-RPC 2.0 (NDJSON and `Content-Length` framing).
+  - Exposes `skill_search`, `skill_read`, `skill_catalog`, `skill_active`, and `skill_drop`.
+- **Direct JS API**: `import { createSkillEngine } from './lib/engine.js'`
+- **DSH Plugin**: `dsh plugin add github:Lee2277-t/skill-index`
+- **Tests**: `node --test "test/*.test.mjs"`

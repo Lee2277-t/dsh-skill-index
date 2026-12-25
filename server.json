@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lee2277-t/skill-index",
+  "description": "Search a local SKILL.md library with CJK-aware IDF scoring, bilingual glossary, ~300-token digest loading, and usage ledger over stdio MCP.",
+  "version": "1.7.0",
+  "repository": {
+    "url": "https://github.com/Lee2277-t/skill-index",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "dsh-skill-index",
+      "version": "1.7.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
